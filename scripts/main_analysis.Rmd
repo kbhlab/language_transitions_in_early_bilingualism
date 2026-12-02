@@ -1120,20 +1120,21 @@ time_plot <- timeline_fig_dataset %>%
          limits = c(0, 30),
          expand = c(0, 0)
      ) +
-     scale_y_discrete(expand = expansion(add = c(1.5, 1.5))) +
+     scale_y_continuous(expand = expansion(add = c(1.5, 1.5)), breaks = 1:n_distinct(timeline_fig_dataset$participant)) +
      labs(
          x = "Age\n(Months)",
-         y = "Participants"
+         y = "Individual Participants"
      ) +
      theme_minimal(base_size = 14) +
      theme(
          legend.position = "none",
-         panel.grid.minor.x = element_blank(),
+         panel.grid.minor = element_blank(),
          panel.grid = element_line(linewidth = .15),
          axis.text.y = element_blank(),
          plot.margin = margin(0, 0, 0, 0),
          plot.background = element_rect(fill = "white", color = "white"),
-         panel.background = element_blank()
+         panel.background = element_blank(),
+         axis.ticks.y = element_line(linewidth = .15, color = "darkgrey")
      )
 
 #--------------------------------------------- Create a histogram for the x-axis (ages) 
@@ -1676,7 +1677,7 @@ coded_transitions %>%
 coded_transitions %>%
   filter(int_change != "initial_phase") %>% # filter initial phase since we are not interested in this "type" - no transitions can occur at phase 1
   group_by(int_change, transition_reason1) %>%
-  summarize(number_transitions = n()) %>%
+  summarize(number_transitions = n()) %>% 
   group_by(int_change) %>%
   mutate(perc_decimal = number_transitions / sum(number_transitions)) %>% 
   arrange(int_change, -perc_decimal) %>%
@@ -1690,17 +1691,17 @@ coded_transitions %>%
   select(-int_change, -perc_decimal, - tot) %>%
   tinytable::tt(# Left-align first column, right-align numeric columns
                 align = "lrrrr" ) %>%
-  style_table() %>%
+  tinytable::style_tt() %>%
   tinytable::group_tt(i = list(
     "SpeakerTime" = 1,
     "Time" = 6,
     "Strategy" = 10,
     "SpeakerStrategyTime" = 14,
     "Speaker" = 17,
-    "StrategyTime" = 20,
+    "StrategyTime" = 19,
     "SpeakerStrategy" = 23
-  )) %>%
-  tinytable::save_tt("my_output_table.docx", overwrite = TRUE)
+  )) #%>%
+  #tinytable::save_tt("my_output_table.docx", overwrite = TRUE)
 
 
 #-------------------------------------------- Transition reason by Interpersonal Change 
@@ -1716,21 +1717,21 @@ coded_transitions %>%
   group_by(transition_reason1) %>%
   mutate(tot = sum(number_transitions)) %>%
   ungroup() %>%
-  arrange(desc(tot), desc(number_transitions)) %>%
+  arrange(desc(tot), desc(number_transitions)) %>% 
   select(int_change, number_transitions, percentage) %>%
   rename(`Interpersonal change` = int_change, `Frequency` = number_transitions, Percent = percentage) %>%
   tinytable::tt(# Left-align first column, right-align numeric columns
                 align = "lrrrr" ) %>%
-  style_table() %>%
+  tinytable::style_tt() %>%
   tinytable::group_tt(i = list(
     "Daycare" = 1,
     "Caregiving arrangement" = 7,
-    "COVID" = 13,
-    "Language approach" = 17,
-    "Trip" = 18,
-    "Relocation" = 22
-  )) %>%
-  tinytable::save_tt("my_output_table.docx", overwrite = TRUE)
+    "COVID" = 12,
+    "Language approach" = 16,
+    "Trip" = 17,
+    "Relocation" = 21
+  )) #%>%
+  #tinytable::save_tt("my_output_table.docx", overwrite = TRUE)
 
 ```
 
