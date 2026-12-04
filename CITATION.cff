@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Language Transitions in Early Bilingualism: Manuscript data, analysis, code and Supplemental Materials"
+abstract: "Anonymous data from participants and code to reproduce the analyses reported in the main mansucript. Supplemental materials are also included."
+authors:
+  - family-names: "Glowacki"
+    given-names: "Tanya"
+    affiliation: "Department of Psychology, Concordia University, Montreal, Canada"
+  - family-names: "Fibla"
+    given-names: "Laia"
+    affiliation: "Department of Psychology, Concordia University, Montreal, Canada; Department of Psychology, University of Girona, Girona, Spain"
+  - family-names: "Killam"
+    given-names: "Hilary"
+    affiliation: "Department of Psychology, Concordia University, Montreal, Canada"
+  - family-names: "Byers-Heinlein"
+    given-names: "Krista"
+    affiliation: "Department of Psychology, Concordia University, Montreal, Canada"
+repository-code: "https://github.com/kbhlab/language_transitions_in_early_bilingualism"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-04"
