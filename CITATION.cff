@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-type: software
+type: dataset
 title: "Language Transitions in Early Bilingualism: Manuscript data, analysis, code and Supplemental Materials"
 abstract: "Anonymous data from participants and code to reproduce the analyses reported in the main mansucript. Supplemental materials are also included."
 authors:
