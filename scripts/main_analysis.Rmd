@@ -2,7 +2,7 @@
 title: "Language Transitions in Early Bilingualism"
 output: html_document
 date: "2026-08-08"
-author: "Hilary Killam, Tanya Glowacki, Laia Fibla"
+author: "ANON FOR REVIEW"
 editor_options: 
   chunk_output_type: console
 ---
